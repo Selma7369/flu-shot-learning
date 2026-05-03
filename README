@@ -1,0 +1,128 @@
+# Flu Shot Learning – Prédiction de la vaccination (H1N1 & grippe saisonnière)
+
+## Description
+
+Ce projet a été réalisé dans le cadre du Master 1 en Intelligence Artificielle.  
+Il s’appuie sur le challenge **Flu Shot Learning** proposé par DrivenData :
+
+ Compétition : https://www.drivendata.org/competitions/66/flu-shot-learning/  
+ Dataset : https://www.drivendata.org/competitions/66/flu-shot-learning/data/
+
+L’objectif est de prédire si une personne va se faire vacciner contre :
+- la grippe saisonnière  
+- le virus H1N1  
+
+à partir de données socio-démographiques, comportementales et d’opinion.
+---
+
+## Objectif
+
+Construire un modèle de machine learning capable de prédire la probabilité de vaccination d’un individu, afin d’aider à mieux comprendre les comportements liés à la santé publique.
+
+---
+
+## Données
+
+Le dataset contient :
+
+* des variables **numériques** (âge, etc.)
+* des variables **catégorielles** (opinion, comportements, etc.)
+* des **valeurs manquantes**
+
+Deux cibles sont à prédire :
+
+* `h1n1_vaccine`
+* `seasonal_vaccine`
+
+---
+
+## Méthodologie
+
+### Prétraitement des données
+
+* Gestion des valeurs manquantes (médiane / modalité)
+* Encodage des variables catégorielles (One-Hot Encoding)
+* Pipeline avec `ColumnTransformer`
+
+### Modèles utilisés
+
+* Régression Logistique
+* Random Forest
+
+Ces deux modèles ont été choisis pour comparer :
+
+* un modèle simple et interprétable
+* un modèle plus complexe et robuste
+
+---
+
+## Évaluation
+
+Les performances ont été mesurées avec :
+
+* **ROC-AUC** (métrique principale du challenge)
+* Accuracy
+* Matrice de confusion
+
+---
+
+## Résultats
+
+| Modèle                | Vaccin      | ROC-AUC |
+| --------------------- | ----------- | ------- |
+| Régression Logistique | Saisonnière | 0.8555  |
+| Random Forest         | Saisonnière | 0.8533  |
+| Régression Logistique | H1N1        | 0.8352  |
+| Random Forest         | H1N1        | 0.8333  |
+
+ La **régression logistique** donne les meilleurs résultats tout en restant plus simple et interprétable.
+
+---
+
+## Analyse
+
+* Les performances sont globalement bonnes (ROC-AUC entre 0.83 et 0.86)
+* Les relations dans les données semblent plutôt **linéaires**
+* Les modèles simples suffisent pour capturer les patterns principaux
+
+Cependant :
+
+* certains faux négatifs restent présents
+* le comportement de vaccination reste difficile à prédire parfaitement
+
+---
+
+## Limites
+
+* Une seule séparation train/test (pas de validation croisée)
+* Peu d’optimisation des hyperparamètres
+* Pas de modèles avancés (type boosting ou deep learning)
+
+---
+
+## Améliorations possibles
+
+* Validation croisée (cross-validation)
+* Optimisation des hyperparamètres
+* Modèles plus avancés (XGBoost, LightGBM)
+* Analyse plus fine des seuils de décision
+
+---
+
+## Technologies utilisées
+
+* Python
+* Pandas
+* Scikit-learn
+* Matplotlib
+
+---
+
+## Contexte
+
+Projet académique réalisé dans le cadre du Master 1 IA – Université Paris 8.
+
+
+## Auteur
+
+Selma LALOU
